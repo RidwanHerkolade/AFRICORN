@@ -4,22 +4,18 @@ import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone } from "lucide-react";
 
+type ContactFormValues = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
 const contactDetails = [
-  {
-    title: "Email",
-    value: "hello@africora.com",
-    icon: Mail,
-  },
-  {
-    title: "Phone",
-    value: "+234 810 123 4567",
-    icon: Phone,
-  },
-  {
-    title: "Location",
-    value: "Lagos, Nigeria",
-    icon: MapPin,
-  },
+  { title: "Email", value: "hello@africora.com", icon: Mail },
+  { title: "Phone", value: "+234 810 123 4567", icon: Phone },
+  { title: "Location", value: "Lagos, Nigeria", icon: MapPin },
 ];
 
 export default function ContactPage() {
@@ -28,7 +24,7 @@ export default function ContactPage() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm({
+  } = useForm<ContactFormValues>({
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -36,187 +32,116 @@ export default function ContactPage() {
       subject: "",
       message: "",
     },
-    mode: "onBlur",
   });
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (data: ContactFormValues) => {
     console.log(data);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await new Promise((r) => setTimeout(r, 1000));
     reset();
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white">
-      <section className="px-4 py-16 md:px-6 md:py-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* LEFT */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#8750f7]">
+    <main className="min-h-screen bg-[#050505] text-white px-4 py-16 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl">
+
+        {/* GRID */}
+        <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
+
+          {/* LEFT SIDE */}
+          <div className="max-w-md">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#8750f7]">
               Contact
             </p>
 
-            <h1 className="font-serif text-4xl leading-tight tracking-[-0.04em] md:text-6xl">
-              Let’s talk about what you’re building
+            <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
+              Let’s talk
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-white/68 md:text-lg">
-              Reach out for collaborations, partnerships, creative enquiries, or
-              anything related to the showroom experience.
+            <p className="mt-4 text-white/60">
+              Collaborations, ideas, or just a quick question — reach out.
             </p>
 
-            <div className="mt-10 space-y-5">
-              {contactDetails.map((item, index) => {
+            <div className="mt-10 space-y-4">
+              {contactDetails.map((item) => {
                 const Icon = item.icon;
 
                 return (
-                  <motion.div
+                  <div
                     key={item.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.12 }}
-                    className="flex items-start gap-4 rounded-[1.4rem] border border-white/10 bg-[#0b0b0f] p-4"
+                    className="flex items-center gap-4"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#8750f7]/12 text-[#8750f7]">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[#8750f7]">
+                      <Icon size={18} />
                     </div>
 
                     <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-white/40">
-                        {item.title}
-                      </p>
-                      <p className="mt-1 text-white/80">{item.value}</p>
+                      <p className="text-xs text-white/40">{item.title}</p>
+                      <p className="text-sm text-white/80">{item.value}</p>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
-          {/* RIGHT */}
+          {/* RIGHT SIDE (FORM = DOMINANT) */}
           <motion.form
             onSubmit={handleSubmit(onSubmit)}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="rounded-[2rem] border border-white/10 bg-[#0b0b0f] p-6 md:p-8"
+            className="space-y-5"
           >
-            <div className="mb-6">
-              <p className="text-xs uppercase tracking-[0.18em] text-white/40">
-                Send a message
+            <div>
+              <h2 className="font-serif text-2xl">Send a message</h2>
+              <p className="text-sm text-white/50 mt-1">
+                We’ll get back to you shortly.
               </p>
-              <h2 className="mt-2 text-2xl font-semibold text-white">
-                Start the conversation
-              </h2>
             </div>
 
-            <div className="grid gap-5">
-              <div className="grid gap-5 md:grid-cols-2">
-                <div>
-                  <input
-                    type="text"
-                    placeholder="First name"
-                    {...register("firstName", {
-                      required: "First name is required",
-                    })}
-                    className="w-full rounded-2xl border border-white/10 bg-[#12131a] px-5 py-4 text-white outline-none placeholder:text-white/35 focus:border-[#8750f7]/50"
-                  />
-                  {errors.firstName && (
-                    <p className="mt-2 text-sm text-red-400">
-                      {errors.firstName.message}
-                    </p>
-                  )}
-                </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <input
+                placeholder="First name"
+                {...register("firstName", { required: true })}
+                className="input"
+              />
 
-                <div>
-                  <input
-                    type="text"
-                    placeholder="Last name"
-                    {...register("lastName", {
-                      required: "Last name is required",
-                    })}
-                    className="w-full rounded-2xl border border-white/10 bg-[#12131a] px-5 py-4 text-white outline-none placeholder:text-white/35 focus:border-[#8750f7]/50"
-                  />
-                  {errors.lastName && (
-                    <p className="mt-2 text-sm text-red-400">
-                      {errors.lastName.message}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div>
-                <input
-                  type="email"
-                  placeholder="Email address"
-                  {...register("email", {
-                    required: "Email address is required",
-                    pattern: {
-                      value: /^\S+@\S+\.\S+$/,
-                      message: "Enter a valid email address",
-                    },
-                  })}
-                  className="w-full rounded-2xl border border-white/10 bg-[#12131a] px-5 py-4 text-white outline-none placeholder:text-white/35 focus:border-[#8750f7]/50"
-                />
-                {errors.email && (
-                  <p className="mt-2 text-sm text-red-400">
-                    {errors.email.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <input
-                  type="text"
-                  placeholder="Subject"
-                  {...register("subject", {
-                    required: "Subject is required",
-                  })}
-                  className="w-full rounded-2xl border border-white/10 bg-[#12131a] px-5 py-4 text-white outline-none placeholder:text-white/35 focus:border-[#8750f7]/50"
-                />
-                {errors.subject && (
-                  <p className="mt-2 text-sm text-red-400">
-                    {errors.subject.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <textarea
-                  rows={6}
-                  placeholder="Tell us what you have in mind..."
-                  {...register("message", {
-                    required: "Message is required",
-                    minLength: {
-                      value: 12,
-                      message: "Message should be at least 12 characters",
-                    },
-                  })}
-                  className="w-full resize-none rounded-2xl border border-white/10 bg-[#12131a] px-5 py-4 text-white outline-none placeholder:text-white/35 focus:border-[#8750f7]/50"
-                />
-                {errors.message && (
-                  <p className="mt-2 text-sm text-red-400">
-                    {errors.message.message}
-                  </p>
-                )}
-              </div>
-
-              <motion.button
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex justify-center rounded-full bg-[#8750f7] px-6 py-4 font-medium text-white transition hover:bg-[#7440e8] disabled:opacity-70"
-              >
-                {isSubmitting ? "Sending..." : "Send message"}
-              </motion.button>
+              <input
+                placeholder="Last name"
+                {...register("lastName", { required: true })}
+                className="input"
+              />
             </div>
+
+            <input
+              placeholder="Email"
+              {...register("email", { required: true })}
+              className="input"
+            />
+
+            <input
+              placeholder="Subject"
+              {...register("subject", { required: true })}
+              className="input"
+            />
+
+            <textarea
+              rows={5}
+              placeholder="What are you working on?"
+              {...register("message", { required: true })}
+              className="input resize-none"
+            />
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full rounded-full bg-[#8750f7] py-4 text-sm font-medium"
+            >
+              {isSubmitting ? "Sending..." : "Send message"}
+            </button>
           </motion.form>
+
         </div>
-      </section>
+      </div>
     </main>
   );
 }
